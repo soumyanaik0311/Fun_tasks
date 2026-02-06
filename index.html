@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Rose Day Somi ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ff4e8a, #ff9a9e);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            color: white;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 40px;
+            border-radius: 22px;
+            max-width: 520px;
+            text-align: center;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+            animation: fadeIn 2s ease;
+        }
+
+        .rose {
+            font-size: 80px;
+            animation: float 2.5s infinite ease-in-out;
+        }
+
+        h1 {
+            margin-top: 10px;
+            font-size: 32px;
+        }
+
+        p {
+            font-size: 18px;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
+        .buttons {
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            font-size: 18px;
+            background: white;
+            color: #ff4e8a;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 10px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #ffe6ec;
+            transform: scale(1.08);
+        }
+
+        .message {
+            display: none;
+            margin-top: 25px;
+            font-size: 20px;
+            font-weight: bold;
+            animation: fadeIn 1s ease;
+        }
+
+        /* Falling Roses */
+        .falling-rose {
+            position: absolute;
+            top: -50px;
+            font-size: 28px;
+            animation: fall linear infinite;
+            opacity: 0.9;
+        }
+
+        @keyframes fall {
+            from {
+                transform: translateY(-50px) rotate(0deg);
+            }
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <div class="rose">🌹</div>
+        <h1>Happy Rose Day, Somi ❤️</h1>
+
+        <p>
+            Somi, this rose carries all the feelings  
+            I find hard to put into words.  
+            You make my days brighter and my heart warmer.
+        </p>
+
+        <p>
+            Will you accept this rose  
+            and be mine today, tomorrow, and always? 💕
+        </p>
+
+        <div class="buttons">
+            <button class="btn" onclick="sayYes()">Yes 💖</button>
+            <button class="btn" onclick="sayAlways()">Always Yes 💍</button>
+        </div>
+
+        <div class="message" id="response"></div>
+    </div>
+
+    <script>
+        function sayYes() {
+            document.getElementById("response").innerHTML =
+                "You just made my heart smile endlessly 💖🌹";
+            document.getElementById("response").style.display = "block";
+        }
+
+        function sayAlways() {
+            document.getElementById("response").innerHTML =
+                "Forever starts today 💍❤️ I’m all yours, Somi.";
+            document.getElementById("response").style.display = "block";
+        }
+
+        // Create falling roses
+        function createRose() {
+            const rose = document.createElement("div");
+            rose.classList.add("falling-rose");
+            rose.innerHTML = "🌹";
+            rose.style.left = Math.random() * 100 + "vw";
+            rose.style.animationDuration = (3 + Math.random() * 5) + "s";
+            document.body.appendChild(rose);
+
+            setTimeout(() => {
+                rose.remove();
+            }, 8000);
+        }
+
+        setInterval(createRose, 300);
+    </script>
+
+</body>
+</html>
